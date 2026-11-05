@@ -3,8 +3,16 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>도쌤 학습습관 진단</title>
-<meta name="description" content="1분, 5문항으로 알아보는 나의 학습 기질과 하루 10분 습관 설계">
+<title>도쌤 학습습관 진단 · 도쌤의 딱맞춘 구몬</title>
+<meta name="description" content="공부가 멈추는 진짜 이유, 2분이면 보입니다 — 나에게 맞는 공부 방식과 12주 진도표 · 성인 온라인 스마트구몬">
+<meta property="og:type" content="website">
+<meta property="og:title" content="공부가 멈추는 진짜 이유, 2분이면 보입니다">
+<meta property="og:description" content="도쌤의 딱맞춘 구몬 · 나에게 맞는 공부 방식과 하루 분량을 무료로 설계해 드려요">
+<meta property="og:image" content="https://thevipcruise.github.io/jindan/gumon/img/og.jpg">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta property="og:url" content="https://thevipcruise.github.io/jindan/gumon/">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#23262B">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
 <style>
 :root{
@@ -41,7 +49,20 @@ header.top.on{display:block}
 @keyframes out{to{opacity:0;transform:translateY(-10px)}}
 
 /* 첫 화면 */
-.hero{padding:34px 2px 0}
+.hero{padding:22px 2px 0}
+/* 학습 장면 — 태블릿·K-펜·화상 코칭 (얼굴 없는 사진) */
+.scene{position:relative;border-radius:22px;overflow:hidden;margin:0 0 22px;aspect-ratio:16/10;background:#23262B center/cover no-repeat;box-shadow:0 14px 32px rgba(35,38,43,.22)}
+.scene::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(35,38,43,0) 35%,rgba(35,38,43,.86) 100%)}
+.scene .badge{position:absolute;left:14px;top:14px;z-index:1;background:var(--lime);color:var(--ink);font-weight:900;font-size:12px;border-radius:99px;padding:6px 11px;letter-spacing:.01em}
+.scene .cap{position:absolute;left:16px;right:16px;bottom:14px;z-index:1;color:#fff;font-weight:800;font-size:15px;line-height:1.45}
+.scene .cap small{display:block;color:var(--lime);font-size:12px;font-weight:800;letter-spacing:.04em;margin-bottom:3px}
+.ways{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:18px 0 6px}
+.ways div{border-radius:14px;overflow:hidden;background:var(--card);border:1.5px solid var(--line)}
+.ways i{display:block;aspect-ratio:4/3;background:center/cover no-repeat}
+.ways b{display:block;font-size:12.5px;padding:7px 8px 2px;color:var(--ink)}
+.ways small{display:block;font-size:11px;color:var(--sub);padding:0 8px 8px;line-height:1.35}
+.brandline{display:flex;align-items:center;gap:10px;margin:18px 0 0;padding:12px 14px;border-radius:14px;background:var(--ink);color:#fff;font-size:12.5px;line-height:1.5}
+.brandline b{color:var(--lime)}
 .hero .head{display:flex;align-items:center;justify-content:space-between;margin-bottom:34px}
 .hero .who{display:flex;align-items:center;gap:10px}
 .avatar{width:44px;height:44px;border-radius:14px;background:var(--ink);color:var(--lime);display:grid;place-items:center;font-weight:900;font-size:17px;flex:none}
@@ -338,6 +359,8 @@ function intro(){
       <div class="who"><div class="avatar">도</div><div><b>도쌤의 딱맞춘 구몬</b><small>학습습관 코치 · 구몬 선생님</small></div></div>
       <span class="tiles"><i>あ</i><i>A</i><i>中</i></span>
     </div>
+    <div class="scene" style="background-image:url(img/study_pen.jpg)"><span class="badge">성인 온라인 스마트구몬</span>
+      <div class="cap"><small>태블릿 + K-펜 · 매주 1:1 화상 코칭</small>매일 정해진 분량을, 내 속도로.</div></div>
     <h1>공부가 멈추는 진짜 이유,<br><mark>2분이면</mark> 보입니다.</h1>
     <p class="lead">가르치기 전에 먼저 진단합니다.<br>멈춘 구간과 타고난 기질을 보고 <b>나에게 딱 맞는 하루 분량</b>을 정해 드려요.</p>
     <ul class="get">
@@ -347,6 +370,12 @@ function intro(){
     </ul>
     <button class="btn accent" id="start">진단 시작하기 <span class="arr">→</span></button>
     <div class="meta"><span>2분</span><span>10문항</span><span>무료</span><span>휴먼컬러 × MBTI</span></div>
+    <div class="ways">
+      <div><i style="background-image:url(img/study_pen.jpg)"></i><b>✍️ 태블릿 + K-펜</b><small>쓰고 바로 채점·오답 정리</small></div>
+      <div><i style="background-image:url(img/study_desk.jpg)"></i><b>📏 정해진 하루 분량</b><small>고민 없이 펴고 끝내기</small></div>
+      <div><i style="background-image:url(img/video_class.jpg)"></i><b>🎧 주 1회 화상 코칭</b><small>발음·진도를 선생님이 확인</small></div>
+    </div>
+    <div class="brandline"><span class="tiles"><i>あ</i><i>A</i><i>中</i></span><span><b>도쌤의 딱맞춘 구몬</b> · 상담부터 매주 화상 코칭까지 구몬 선생님이 직접 봐 드려요.</span></div>
   </div>`).querySelector("#start").onclick = () => go(0);
 }
 

@@ -3,8 +3,16 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Eclat Passage 크루즈 플래너</title>
-<meta name="description" content="5문항으로 설계하는 나만의 크루즈 — 선사·기항지·선상 스케줄까지">
+<title>Éclat Passage 크루즈 플래너 · 크루즈마스터 스칼렛</title>
+<meta name="description" content="8가지만 고르면 나에게 맞는 배 · 객실 · 기항지 투어 · 선상 24시간까지 무료로 설계해 드려요">
+<meta property="og:type" content="website">
+<meta property="og:title" content="바다 위의 일주일, 나에게 딱 맞는 항로로">
+<meta property="og:description" content="Éclat Passage · 크루즈마스터 스칼렛 — 배·객실·기항지 투어까지 1분 무료 설계">
+<meta property="og:image" content="https://thevipcruise.github.io/jindan/cruise/img/og.jpg">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta property="og:url" content="https://thevipcruise.github.io/jindan/cruise/">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#04465A">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;1,500&family=Noto+Serif+KR:wght@600;700&display=swap">
@@ -53,13 +61,23 @@ header.top.on{display:block}
 .hero .slide{position:absolute;inset:0;background-size:cover;background-position:center;opacity:0;transform:scale(1.08);animation:slide 24s infinite}
 .hero .slide:first-child{opacity:1;transform:none}.hero .slide:nth-child(2){animation-delay:4s}.hero .slide:nth-child(3){animation-delay:8s}.hero .slide:nth-child(4){animation-delay:12s}.hero .slide:nth-child(5){animation-delay:16s}.hero .slide:nth-child(6){animation-delay:20s}
 @keyframes slide{0%{opacity:0;transform:scale(1.08)}4%,16%{opacity:1}21%,100%{opacity:0;transform:scale(1)}}
-.hero::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(4,70,90,.15) 0%,rgba(6,98,112,.35) 40%,rgba(4,50,70,.92) 100%);z-index:1}
+.hero::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(4,70,90,.25) 0%,rgba(6,98,112,.3) 30%,rgba(4,58,78,.78) 55%,rgba(3,40,56,.96) 100%);z-index:1}
 .hero>*{position:relative;z-index:2}
 .hero .mark{position:absolute;top:26px;left:50%;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:6px}
 .hero .mark img{width:76px;height:76px;animation:spin 30s linear infinite;filter:drop-shadow(0 4px 10px rgba(0,0,0,.35))}
 @keyframes spin{to{transform:rotate(360deg)}}
 .hero .mark span{font-family:var(--serif);font-weight:700;letter-spacing:.32em;font-size:12px;background:var(--goldtext);-webkit-background-clip:text;background-clip:text;color:transparent}
 .hero .pill{align-self:flex-start;background:rgba(255,255,255,.18);backdrop-filter:blur(6px);border:1px solid rgba(255,238,176,.6);border-radius:99px;padding:6px 12px;font-size:12.5px;font-weight:700;margin-bottom:14px}
+/* 배 · 선상 · 기항지 투어 — 이번 항해에서 만나는 것 */
+.voyage{display:grid;grid-auto-flow:column;grid-auto-columns:72%;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;margin:18px -16px 4px;padding:0 16px 6px;scrollbar-width:none}
+.voyage::-webkit-scrollbar{display:none}
+.voyage div{scroll-snap-align:start;position:relative;border-radius:18px;overflow:hidden;aspect-ratio:4/3;background:#04465A center/cover no-repeat;box-shadow:0 10px 24px rgba(6,98,112,.18)}
+.voyage div::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(4,70,90,0) 40%,rgba(4,50,70,.9))}
+.voyage b{position:absolute;left:14px;right:14px;bottom:30px;z-index:1;color:#fff;font-size:16px}
+.voyage small{position:absolute;left:14px;right:14px;bottom:11px;z-index:1;color:#FFEEB0;font-size:12px;font-weight:700}
+.voyage em{position:absolute;left:12px;top:12px;z-index:1;font-style:normal;background:rgba(255,255,255,.92);color:#04465A;font-weight:900;font-size:11.5px;border-radius:99px;padding:5px 10px}
+.vhead{font-family:var(--serif);font-size:17px;margin:22px 0 2px;color:var(--ink)}
+.vsub{font-size:13px;color:var(--sub);margin:0}
 .hero h1{font-family:var(--serif);font-size:30px;line-height:1.38;margin:0 0 12px;letter-spacing:-.01em;text-shadow:0 2px 12px rgba(0,0,0,.3)}
 .hero h1 em{font-style:normal;background:var(--goldtext);-webkit-background-clip:text;background-clip:text;color:transparent}
 .hero p{margin:0;font-size:14.5px;line-height:1.65;color:rgba(255,255,255,.9)}
@@ -313,7 +331,7 @@ const PALETTE = [
 const MBTI_PAIRS = [["E","외향"],["I","내향"],["S","감각"],["N","직관"],["T","사고"],["F","감정"],["J","판단"],["P","인식"]];
 const HC_MBTI = {GAP:"ENTJ",EUL:"ESFJ",BYEONG:"ENFP",JEONG:"INFJ",MU_A:"ESTJ",MU_B:"INTJ",GI_A:"ISFJ",GI_B:"ISTJ",GYEONG:"ESTP",SIN:"ISFP",IM:"ENTP",GYE:"INFP"};
 const MBTI_NICK = {ISTJ:"완벽 일정 설계자",ISFJ:"동행 컨디션 지킴이",INFJ:"의미를 찾는 순례자",INTJ:"전략적 루트 플래너",ISTP:"즉흥 장인 탐험가",ISFP:"감성 포토 수집가",INFP:"나만의 쉼 찾는 여행자",INTP:"이색 테마 탐구자",ESTP:"액티비티 헌터",ESFP:"파티 분위기 메이커",ENFP:"설렘 수집가",ENTP:"새 항로 개척자",ESTJ:"일정 리더",ESFJ:"모두가 행복한 조율가",ENFJ:"추억 연출가",ENTJ:"버킷리스트 정복자"};
-const CREDIT = `<details class="credit"><summary>사진 출처</summary>일본 Basile Morin · 중국 King of Hearts · 동남아 Diego Delso · 유럽 Giles Laurent · 미국 Dietmar Rabich · 대만 Sunkenbean (이상 CC BY-SA 4.0) · 오션뷰 Prayitno (CC BY 2.0) · 발코니 Thank You (23 Millions+) views (CC BY 2.0) · 스위트 Corvair Owner (CC BY-SA 2.0) · 인사이드 www.wbayer.com (CC0) — Wikimedia Commons · Flickr</details>`;
+const CREDIT = `<details class="credit"><summary>사진 출처</summary>일본 Basile Morin · 중국 King of Hearts · 동남아 Diego Delso · 유럽 Giles Laurent · 미국 Dietmar Rabich · 대만 Sunkenbean · 정박한 배 カテキン (이상 CC BY-SA 4.0) · 바다 위의 배 Gail Frederick · 뱃머리 davitydave · 수영장 갑판 Tips For Travellers · 선상 쇼 Thank You (23 Millions+) views (이상 CC BY 2.0) · 오션뷰 Prayitno (CC BY 2.0) · 발코니 Thank You (23 Millions+) views (CC BY 2.0) · 스위트 Corvair Owner (CC BY-SA 2.0) · 인사이드 www.wbayer.com (CC0) — Wikimedia Commons · Flickr</details>`;
 const TAGS = {동행:"✈️ 여행의 시작", 해역:"🌊 설레는 바다 고르기", 기간:"🗓️ 며칠의 휴가?", 출발:"📍 출항 달력", 객실:"🛏️ 나의 객실", 기항지:"⚓ 기항지의 하루", 선상:"🎉 배 위의 하루", 컬러:"✨ 마지막 한 걸음"};
 const tagHtml = s => TAGS[s.key] ? `<span class="tag">${TAGS[s.key]}</span>` : "";
 /* ================= 화면 ================= */
@@ -342,7 +360,7 @@ function setBar(i){
 function intro(){
   cur = -1; setBar(-1);
   show(`<div class="hero">
-      ${["europe","japan","sea","usa","china","taiwan"].map(k=>`<div class="slide" style="background-image:url(img/${k}.jpg)"></div>`).join("")}
+      ${["ship_sea","europe","bow","japan","deck_pool","sea"].map(k=>`<div class="slide" style="background-image:url(img/${k}.jpg)"></div>`).join("")}
       <div class="mark"><img src="img/compass.png" alt=""><span>ÉCLAT PASSAGE</span></div>
       <span class="pill">🛳️ 무료 · 나만의 크루즈 플래너</span>
       <h1>바다 위의 일주일,<br><em>나에게 딱 맞는 항로</em>로</h1>
@@ -351,6 +369,14 @@ function intro(){
     <div class="intro-body">
       <div class="meta"><span>⏱ 1분</span><span>⚓ 8문항</span><span>🎨 휴먼컬러</span><span>🎁 무료</span></div>
       <button class="btn amber" id="start">✨ 나만의 항로 설계 시작</button>
+      <p class="vhead">이번 항해에서 만나는 것</p><p class="vsub">밀어서 보기 → 설계표에 이 순서대로 담아 드려요</p>
+      <div class="voyage">
+        <div style="background-image:url(img/ship_port.jpg)"><em>🚢 나에게 맞는 배</em><b>동행·취향에 맞춘 선박 3척</b><small>객실 위치까지 함께</small></div>
+        <div style="background-image:url(img/japan.jpg)"><em>⚓ 기항지 투어</em><b>피로도 0% 반나절 코스</b><small>시간표로 · 걷는 거리까지</small></div>
+        <div style="background-image:url(img/europe.jpg)"><em>🗺 떠나는 바다</em><b>일본·대만·동남아·유럽·미국</b><small>출항 시즌까지 확인</small></div>
+        <div style="background-image:url(img/deck_pool.jpg)"><em>☀️ 배 위의 하루</em><b>선상 24시간 스케줄</b><small>수영장·스파·정찬</small></div>
+        <div style="background-image:url(img/show.jpg)"><em>🎭 밤의 선상</em><b>대극장 쇼 · 라이브 라운지</b><small>내 취향 순서로</small></div>
+      </div>
       <p class="sig">12가지 휴먼컬러 × 16가지 MBTI, 192가지 여행 유형 · 맞춤 선박 추천 3가지 · 선상 24시간 스케줄표</p>
       <p class="sig">설계 · <b>크루즈마스터 스칼렛</b></p>
     </div>`).querySelector("#start").onclick = () => go(0);
