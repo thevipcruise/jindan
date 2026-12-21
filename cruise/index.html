@@ -245,7 +245,7 @@ header.top.on{display:block}
   <div class="sheet">
     <div class="ok">✓</div>
     <h3>진단코드가 복사되었습니다!</h3>
-    <p>열리는 채팅창에 <b>붙여넣기</b>만 해주세요.<br>스칼렛이 나만의 크루즈 설계표를 보내드려요.<br><small>채팅창이 안 열려도 괜찮아요 — 남겨 주신 번호로 연락드릴게요.</small></p>
+    <p>열리는 채팅창에 <b>붙여넣기</b>만 해주세요.<br>스칼렛이 나만의 크루즈 설계표를 보내드려요.<small id="telLine" hidden><br>채팅창이 안 열려도 괜찮아요 — 남겨 주신 번호로 연락드릴게요.</small></p>
     <div class="code" id="codeBox"></div>
     <div class="row2">
       <button class="btn ghost" id="copyAgain">다시 복사</button>
@@ -533,10 +533,10 @@ function result(){
       <div class="lockover"><div class="lk">🔒</div><b>크루즈 설계표 4개 섹션이 잠겨 있어요</b><span>추천 선박과 객실, 출발 시기, 기항지 반나절 코스,<br>선상 24시간 스케줄표까지 이미지로 받아보세요.</span></div>
     </div>
     <ul class="toc">${sections.map((t,i)=>`<li><em>${i+1}</em>${t}</li>`).join("")}</ul>
-    <div class="field contact"><label for="tel">결과지 받으실 휴대폰 번호 (필수)</label><span class="lh">카톡이 안 열리거나 붙여넣기를 못 하셔도, 스칼렛이 이 번호로 직접 연락드려요</span>
+    <div class="field contact"><label for="tel">휴대폰 번호 (선택)</label><span class="lh">안 적으셔도 카톡으로 바로 받으실 수 있어요. 카톡이 어려우시면 적어 주세요, 스칼렛이 이 번호로 연락드려요</span>
       <input id="tel" type="tel" inputmode="numeric" autocomplete="tel" maxlength="13" placeholder="010-0000-0000" value="${ans["연락처"]||""}">
       <div class="err" id="telErr"></div></div>
-    <label class="save-ok"><input type="checkbox" id="saveOk"><span><b>응답 저장 동의 (필수)</b> · 고른 내용과 생년월일, 휴대폰 번호를 크루즈마스터 스칼렛가 맞춤 결과지를 만들고 상담하는 데 쓰도록 저장합니다. 상담이 끝나면 지체 없이 지우며, 동의하지 않으면 결과지를 받을 수 없어요.</span></label>
+    <label class="save-ok"><input type="checkbox" id="saveOk"><span><b>응답 저장 동의 (필수)</b> · 고른 내용과 생년월일(번호를 적으셨다면 휴대폰 번호도)을 크루즈마스터 스칼렛가 맞춤 결과지를 만들고 상담하는 데 쓰도록 저장합니다. 상담이 끝나면 지체 없이 지우며, 동의하지 않으면 결과지를 받을 수 없어요.</span></label>
     <button class="btn amber" id="getFull" disabled>내 상세 진단서 전체 받기</button>
     <p class="note">버튼을 누르면 진단코드가 복사되고 스칼렛 카카오채널이 열려요.<br>붙여넣기만 하면 크루즈 설계표 이미지를 보내드립니다.<br>궁금한 점은 <a href="tel:01073097004">☎ 010-7309-7004</a> · <a href="${CHAT_URL}">카카오채널 1:1 상담</a></p>
     <button class="retry" id="retry">처음부터 다시 하기</button>
@@ -549,8 +549,9 @@ function result(){
     tel.value = d.length < 4 ? d : d.length < 8 ? d.slice(0,3)+"-"+d.slice(3) : d.slice(0,3)+"-"+d.slice(3,d.length-4)+"-"+d.slice(-4);
     const ok = validTel(d);
     ans["연락처"] = ok ? tel.value : "";
-    telErr.textContent = d.length >= 10 && !ok ? "휴대폰 번호를 다시 확인해 주세요 (예: 010-1234-5678)" : "";
-    el.querySelector("#getFull").disabled = !(okBox.checked && ok);
+    telErr.textContent = d.length >= 10 && !ok ? "휴대폰 번호를 다시 확인하거나 비워 주세요 (예: 010-1234-5678)" : "";
+    const tl = document.getElementById("telLine"); if(tl) tl.hidden = !ok;   // 번호를 적은 분에게만 「남겨 주신 번호로」 안내
+    el.querySelector("#getFull").disabled = !(okBox.checked && (ok || !d.length));   // 12-22 번호는 선택
   };
   tel.oninput = syncGet; okBox.onchange = syncGet; syncGet();
   el.querySelector("#retry").onclick = () => { for(const k in ans) delete ans[k]; intro(); };
